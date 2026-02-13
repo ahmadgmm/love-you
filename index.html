@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>For You</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: black;
+        color: white;
+        overflow-x: hidden;
+        transition: background 0.3s linear;
+        text-align: center;
+      }
+
+      .hero {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+        opacity: 1;
+        transition: opacity 0.6s ease;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: auto;
+        padding: 120px 20px;
+      }
+
+      .section {
+        margin-bottom: 300px;
+        font-size: 22px;
+        line-height: 1.9;
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 1.2s ease,
+          transform 1.2s ease;
+      }
+
+      .section.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .big {
+        font-size: 36px;
+        font-weight: bold;
+      }
+
+      .final-question {
+        font-size: 40px;
+        font-weight: bold;
+        margin-top: 150px;
+      }
+
+      .heart-outline {
+        font-size: 42px;
+        font-weight: bold;
+      }
+
+      /* قلوب خلفية */
+      .heart {
+        position: fixed;
+        bottom: -20px;
+        color: #ff4d6d;
+        font-size: 18px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-110vh);
+          opacity: 0;
+        }
+      }
+      /* ===== Mobile Responsive ===== */
+      @media (max-width: 600px) {
+        .hero {
+          font-size: 18px;
+          padding: 0 20px;
+          text-align: center;
+        }
+
+        .container {
+          padding: 80px 15px;
+        }
+
+        .section {
+          font-size: 18px;
+          margin-bottom: 400px;
+          line-height: 1.8;
+        }
+
+        .big {
+          font-size: 26px;
+        }
+
+        .final-question {
+          font-size: 28px;
+          margin-top: 120px;
+          margin-bottom: 400px;
+        }
+
+        .heart-outline {
+          font-size: 30px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div
+      class="hero"
+      id="hero"
+    >
+      انزلي شوي شوي ↓
+    </div>
+
+    <div class="container">
+      <div class="section">
+        بعرف انك بتستاهلي اكثر من مجرد كتابات، وما بقدر بأي طريقة اعبرلك عن
+        مشاعري تجاهك ولكن هذا الي بمقدوري اعمله حاليا. وبعطيكي وعد بإذن الله لما
+        نصير في بيت واحد ما بخلي بنفسك شي، اي شي تتمنيه بكون عندك… حتى عيوني
+        بعطيكي ياها
+      </div>
+
+      <div class="section">
+        من لما دخلتي حياتي خليتي فيها معنى ولون، كل ما اصحى الصبح واشوف رسالة
+        منك بعرف انه يومي رح يكون مميز. اي كلمة منك ممكن تشوفيها بسيطة ولكن
+        بالنسبة الي بتكون احلى كلمة بسمعها. كل كلام حلو او صورة او تسجيل صوتي
+        محفور بقلبي وولا ممكن انساه
+      </div>
+
+      <div class="section">
+        كل هذا الكلام الي حكيته هو مجرد نقطة من بحر المشاعر تجاهك، وكل كلمة
+        حكيتلك ياها طالعة من قلبي لعيونك مباشرة. بالنهاية حبيت اسألك...
+      </div>
+
+      <div class="section big">يا أجمل صدفة بحياتي</div>
+      <div class="section big">يا أحلى حدا بتلمحه عيوني</div>
+      <div class="section big">يا صاحبة أجمل عيون</div>
+      <div class="section big">يا صاحبة ألطف وأرقى صوت</div>
+      <div class="section big">يا ألطف وأحن انسان</div>
+      <div class="section big">يا سلطانتي</div>
+      <div class="section big">يا ام سلاطيني</div>
+
+      <div class="section final-question">Will you be my valentine</div>
+
+      <div class="section final-question">Will you be...</div>
+
+      <div class="section big">مرتي</div>
+      <div class="section big">حبيبتي</div>
+      <div class="section big">ملاكي</div>
+      <div class="section big">أميرتي</div>
+      <div class="section big">روحي</div>
+      <div class="section big">نبض قلبي</div>
+      <div class="section big">دنيتي</div>
+      <div class="section big">سندي</div>
+      <div class="section big">دلوعتي</div>
+
+      <div class="section final-question">باختصار..</div>
+
+      <div class="section final-question heart-outline">
+        Will you be my everything ♡
+      </div>
+    </div>
+
+    <script>
+      const hero = document.getElementById("hero");
+
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 50) {
+          hero.style.opacity = "0";
+        } else {
+          hero.style.opacity = "1";
+        }
+
+        let scrollTop = window.scrollY;
+        let docHeight = document.body.scrollHeight - window.innerHeight;
+        let percent = scrollTop / docHeight;
+
+        let r = Math.floor(255 * percent);
+        let g = Math.floor(80 * percent);
+        let b = Math.floor(120 * percent);
+
+        document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+      });
+
+      const sections = document.querySelectorAll(".section");
+
+      function reveal() {
+        const trigger = window.innerHeight * 0.85;
+
+        sections.forEach((sec) => {
+          const top = sec.getBoundingClientRect().top;
+          if (top < trigger) {
+            sec.classList.add("show");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", reveal);
+      reveal();
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+      setInterval(createHeart, 600);
+    </script>
+  </body>
+</html>
